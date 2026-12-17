@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>חדווה | העוזרת האישית שלך</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d19;--panel:#111a2c;--panel2:#172239;--line:#283653;--text:#eef3ff;--muted:#9ba9c4;--purple:#9274ff;--blue:#4ab8ff;--green:#65d6a4}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26305b 0,transparent 55%),var(--bg);color:var(--text);font-family:Arial,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:1050px;margin:auto;padding:26px 18px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:24px;box-shadow:0 0 30px #806cff55}
+    h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}.pill{border:1px solid #315744;color:#9be8c1;background:#143326;padding:7px 11px;border-radius:30px;font-size:12px}
+    .hero{text-align:center;padding:42px 12px 25px}.orb{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4caff,#8b72ff 30%,#3d9be8 65%,#17214c 100%);box-shadow:0 0 35px #8b72ff77,0 0 90px #3d9be833;position:relative}
+    .orb:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:50%}.hero h2{font-size:32px;margin:0 0 8px}.hero p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:#10192bdc;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0003}
+    .card h3{margin:0 0 14px;font-size:17px}.chat{height:320px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+    .bubble{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.5;font-size:14px}.bot{background:var(--panel2);align-self:flex-start;border-top-right-radius:5px}.user{background:#42347c;align-self:flex-end;border-top-left-radius:5px}
+    .inputrow{display:flex;gap:8px}.inputrow input{flex:1;min-width:0;background:#0b1323;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font-size:14px;outline:none}.inputrow input:focus{border-color:var(--purple)}
+    button{border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,var(--purple),#5b8df3);color:white;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .secondary{background:#202d46;border:1px solid #354666}.voice{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+    .devices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.device{background:#0c1526;border:1px solid var(--line);border-radius:15px;padding:14px;min-height:115px}.device .emoji{font-size:24px}.device strong{display:block;margin:8px 0 4px}.device small{color:var(--muted)}
+    .status{display:inline-block;margin-top:9px;color:#f1ce88;font-size:11px;background:#382d1a;padding:5px 8px;border-radius:20px}
+    .notice{margin-top:16px;padding:12px 14px;border:1px solid #5a4b2b;background:#292316;color:#f4dfae;border-radius:13px;font-size:12px;line-height:1.6}
+    footer{text-align:center;color:#7887a3;font-size:12px;margin-top:22px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:30px}.orb{width:96px;height:96px}.hero h2{font-size:27px}.top{align-items:flex-start}.devices{grid-template-columns:1fr 1fr}.wrap{padding:18px 12px 30px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">✦</div><div><h1>חדווה <span style="color:#a99aff">HADVA</span></h1><div class="sub">העוזרת האישית שלך</div></div></div>
+      <span class="pill">● מוכנה לשיחה</span>
+    </header>
+    <section class="hero">
+      <div class="orb" aria-hidden="true"></div>
+      <h2>שלום, אני חדווה</h2>
+      <p>מה תרצה לעשות היום?</p>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h3>💬 שיחה עם חדווה</h3>
+        <div class="chat" id="chat" aria-live="polite">
+          <div class="bubble bot">היי! אני חדווה. אפשר לכתוב לי כאן או לנסות לדבר איתי בקול. כרגע אני בגרסת ההתחלה שלי.</div>
+        </div>
+        <form class="inputrow" id="chatForm">
+          <input id="message" autocomplete="off" placeholder="כתוב לחדווה הודעה..." aria-label="הודעה לחדווה">
+          <button type="submit">שליחה</button>
+        </form>
+        <div class="voice">
+          <button class="secondary" id="listenBtn" type="button">🎙️ דברי איתי</button>
+          <button class="secondary" id="stopBtn" type="button">🔇 עצירת קול</button>
+        </div>
+        <div class="hint">הקלטה קולית תלויה בתמיכת הדפדפן ובאישור גישה למיקרופון. מומלץ להשתמש ב-Chrome או Edge.</div>
+      </div>
+      <aside class="card">
+        <h3>🎛️ מרכז השליטה</h3>
+        <div class="devices">
+          <div class="device"><div class="emoji">🖥️</div><strong>מחשב Windows</strong><small>חיבור עדיין לא הוגדר</small><div class="status">ממתין לחיבור</div></div>
+          <div class="device"><div class="emoji">🎮</div><strong>PlayStation 5</strong><small>חיבור עדיין לא הוגדר</small><div class="status">ממתין לחיבור</div></div>
+          <div class="device"><div class="emoji">📱</div><strong>הטלפון שלך</strong><small>פתוח דרך הדפדפן</small><div class="status" style="color:#9be8c1;background:#143326">ממשק פעיל</div></div>
+          <div class="device"><div class="emoji">✨</div><strong>יכולות חדשות</strong><small>נוסיף בהמשך</small><div class="status">בפיתוח</div></div>
+        </div>
+        <div class="notice"><strong>חשוב:</strong> האתר הזה הוא ממשק ראשוני. הוא עדיין לא מחובר למחשב, ל-PS5 או לשירות AI חיצוני, ולכן לא יכול לבצע בהם פעולות אמיתיות. נחבר את היכולות האלה בשלבים ובהרשאה שלך.</div>
+      </aside>
+    </section>
+    <footer>HADVA · גרסת התחלה אישית</footer>
+  </main>
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('message');
+  function addBubble(text, who){
+    const el=document.createElement('div'); el.className='bubble '+who; el.textContent=text;
+    chat.appendChild(el); chat.scrollTop=chat.scrollHeight;
+  }
+  function replyTo(text){
+    const t=text.toLowerCase();
+    if(t.includes('פלייסטיישן')||t.includes('ps5')) return 'אני עדיין לא מחוברת ל-PS5. בשלב הבא נבדוק איך להגדיר חיבור בטוח דרך Remote Play.';
+    if(t.includes('מחשב')||t.includes('תפתח')||t.includes('תכבה')) return 'עדיין אין לי הרשאה לשלוט במחשב. נצטרך להוסיף רכיב חיבור מאובטח לפני שאוכל לבצע פעולות.';
+    if(t.includes('שלום')||t.includes('היי')) return 'שלום! כיף להתחיל להכיר. מה תרצה שאעזור לך לתכנן?';
+    return 'קיבלתי את ההודעה שלך! כרגע אני פועלת במצב הדגמה, בלי חיבור למודל AI חיצוני. בהמשך נוסיף לי מוח AI אמיתי.';
+  }
+  document.getElementById('chatForm').addEventListener('submit',e=>{
+    e.preventDefault(); const text=input.value.trim(); if(!text)return;
+    addBubble(text,'user'); input.value='';
+    setTimeout(()=>addBubble(replyTo(text),'bot'),350);
+  });
+  document.getElementById('stopBtn').addEventListener('click',()=>{if('speechSynthesis' in window) speechSynthesis.cancel();});
+  document.getElementById('listenBtn').addEventListener('click',()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){addBubble('הדפדפן הזה לא תומך בזיהוי דיבור. נסה Chrome או Edge במחשב או בטלפון.','bot');return;}
+    const recognition=new SR(); recognition.lang='he-IL'; recognition.interimResults=false; recognition.maxAlternatives=1;
+    recognition.onresult=e=>{const said=e.results[0][0].transcript; input.value=said; document.getElementById('chatForm').requestSubmit();};
+    recognition.onerror=()=>addBubble('לא הצלחתי לזהות את הדיבור. בדוק שאישרת גישה למיקרופון ונסה שוב.','bot');
+    recognition.start();
+  });
+</script>
+<input type='hidden' name='ntsp_block_page' value='https://m.safepage.neto.net.il/?a=block/block1&level=-30&url=http%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000009eb48210ad00aee22660c2df%26fn%3Dindex.html%26cd%3Dattachment%26ts%3D499309%26p%3Dfs%26cid%3D1%26sig%3D16e4e6cd844e7b706e7993d2cb2790f12f488c0a29f459d4ed0208e2c8bcebcc%26v%3D0&user_id=1102790&sigid=cfad7331914ec62b06c532983340789ea97d111e1d786c6ddeaa514202f34918&startm=0&keyword=&referer=https%3A%2F%2Fchatgpt.com%2F&category=24&cause=Quiltingjs'/><input type='hidden' name='ntsp_is_etrog' value='0'/><input type='hidden' name='ntsp_url_category' value='24'/><input type='hidden' name='ntsp_quilting' value='3'/><input type='hidden' name='ntsp_media_level' value='-30'/><input type='hidden' name='ntsp_user_level' value='-30'/><input type='hidden' name='ntsp_url_level' value='20'/><input type='hidden' name='ntsp_block_wa_status' value='0'/><script src='/jsQuilting/server/jsDict_utf8.js?v=1&k=23898278c1850f536d688db3614128a0' type='text/javascript' defer></script></body>
+</html>
